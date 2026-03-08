@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capitol Trades Signal Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Spectral:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Capitol Trades Signal Desk</p>
+        <h1>Recent congressional flows, condensed into a live watchlist.</h1>
+        <p class="lede">
+          This app pulls the latest stock and crypto trade disclosures from Capitol Trades, summarizes the flow, and
+          surfaces heuristic buy and sell candidates based on recent activity.
+        </p>
+      </div>
+      <div class="hero-note">
+        <div class="note-card">
+          <p class="note-label">Important</p>
+          <p class="note-body">
+            These signals are informational only. They summarize political trading disclosures and should not be treated
+            as financial advice.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="controls panel">
+        <form id="controls-form" class="controls-grid">
+          <label class="field">
+            <span>Recent pages to scan</span>
+            <input id="pages-input" type="number" min="1" max="10" value="3">
+          </label>
+          <fieldset class="field">
+            <legend>Asset types</legend>
+            <label class="check">
+              <input id="asset-stock" type="checkbox" checked>
+              <span>Stock</span>
+            </label>
+            <label class="check">
+              <input id="asset-crypto" type="checkbox" checked>
+              <span>Crypto</span>
+            </label>
+          </fieldset>
+          <div class="field action-row">
+            <button id="refresh-button" type="submit">Refresh feed</button>
+            <p id="status-line" class="status">Waiting for first load.</p>
+          </div>
+        </form>
+      </section>
+
+      <section id="overview" class="overview-grid"></section>
+      <section id="asset-sections" class="asset-sections"></section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Recent disclosures</h2>
+          <p>Newest publication dates first.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Ticker</th>
+                <th>Issuer</th>
+                <th>Politician</th>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Trade date</th>
+                <th>Published</th>
+              </tr>
+            </thead>
+            <tbody id="recent-trades-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="footer-note panel">
+        <p id="footer-meta"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
